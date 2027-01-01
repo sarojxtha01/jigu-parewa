@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="nav" class="site-header">
+  <a class="brand" href="/">JIGU <span>PAREWA</span></a>
+  <nav sec:authorize="isAnonymous()">
+    <a href="/">Home</a><a href="/community">Community</a><a href="/marketplace">Marketplace</a>
+    <a href="/races">Races</a><a href="/blog">Stories</a><a href="/contact">Contact</a>
+  </nav>
+  <nav class="member-nav" sec:authorize="isAuthenticated()">
+    <a href="/">Home</a><a href="/loft">My Loft</a><a href="/community">Community</a>
+    <a href="/marketplace">Marketplace</a><a href="/races">Races</a><a href="/blog">Stories</a>
+  </nav>
+  <div class="nav-actions" sec:authorize="isAnonymous()">
+    <a class="login-link" href="/login">Log in</a><a class="button small" href="/register">Join ↗</a>
+  </div>
+  <div class="nav-actions member-nav" sec:authorize="isAuthenticated()">
+    <a class="login-link" href="/profile" th:text="${currentUser != null ? currentUser.fullName : 'My profile'}">My profile</a>
+    <form th:action="@{/logout}" method="post" class="logout-form"><button class="logout-link" type="submit">Log out</button></form>
+  </div>
+</header>
+<footer th:fragment="footer" class="footer">
+  <div><a class="brand" href="/">JIGU <span>PAREWA</span></a><p>Where pigeon keepers connect, learn and grow.</p></div>
+  <p>© 2027 Jigu Parewa · Made for the pigeon community.</p>
+</footer>
+</body></html>
