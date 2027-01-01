@@ -1,0 +1,10 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Profile · Jigu Parewa</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<div th:replace="~{fragments :: nav}"></div><main class="page"><p class="eyebrow">YOUR MEMBER ACCOUNT</p><h1>My <em>Profile.</em></h1><p class="lead">Manage your member details and see your pigeon-keeping activity.</p>
+<p class="success" th:if="${message}" th:text="${message}"></p>
+<section class="panel profile-panel"><h2>Account details</h2><form class="profile-form" method="post" th:action="@{/profile/update}">
+<label>Full name<input name="fullName" th:value="${currentUser.fullName}" required></label>
+<label>Email address<input th:value="${currentUser.email}" disabled></label>
+<label>Location<input name="location" th:value="${currentUser.location}" placeholder="Your city"></label>
+<button class="button" type="submit">Save profile ↗</button></form>
+<div class="profile-details"><div><span>Member since</span><strong>Jigu Parewa member</strong></div><div><span>Pigeons in your loft</span><strong th:text="${memberPigeonCount}">0</strong></div></div><a class="button" href="/loft">Go to my loft ↗</a></section>
+</main><div th:replace="~{fragments :: footer}"></div></body></html>

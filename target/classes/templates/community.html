@@ -1,0 +1,24 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Community · Jigu Parewa</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="page">
+<p class="eyebrow">THE PEOPLE BEHIND THE PASSION</p><h1>A community that <em>flies together.</em></h1>
+<p class="lead">Share your pigeons, exchange knowledge and celebrate the culture of keeping pigeons.</p>
+<section class="panel" sec:authorize="isAuthenticated()">
+<h2>Share with the community</h2>
+<form class="stack-form" method="post" th:action="@{/community/post}">
+<label>Your update<textarea name="content" rows="4" maxlength="2000" required placeholder="Share a pigeon story, a flight achievement or a question..."></textarea></label>
+<label>Photo URL (optional)<input name="imageUrl" type="url" placeholder="Paste a public pigeon photo URL"></label>
+<button class="button" type="submit">Publish post ↗</button>
+</form><p class="success" th:if="${message}" th:text="${message}"></p><p class="error" th:if="${error}" th:text="${error}"></p>
+</section>
+<div class="join-strip" sec:authorize="isAnonymous()"><span>Want to share your own pigeon stories?</span><a class="button small" href="/login">Log in to post ↗</a></div>
+<section class="feed">
+<article class="feed-card" th:each="post : ${posts}">
+<div class="feed-top"><div><strong th:text="${post.author.fullName}">Fancier</strong><small th:text="${post.author.location != null ? post.author.location : 'Jigu Parewa member'}">Location</small></div><small th:text="${#temporals.format(post.createdAt,'dd MMM yyyy · HH:mm')}">Date</small></div>
+<p class="feed-content" th:text="${post.content}">Post content</p>
+<img class="feed-image" th:if="${post.imageUrl != null}" th:src="${post.imageUrl}" alt="Community pigeon photograph">
+<div class="feed-bottom"><span>JIGU PAREWA COMMUNITY</span><form sec:authorize="isAuthenticated()" th:if="${currentUser != null and currentUser.id == post.author.id}" th:action="@{/community/delete/{id}(id=${post.id})}" method="post"><button class="delete" type="submit">Delete</button></form></div>
+</article>
+<p class="empty-state" th:if="${#lists.isEmpty(posts)}">No community posts yet. Be the first to share a pigeon story.</p>
+</section>
+</main><div th:replace="~{fragments :: footer}"></div></body></html>

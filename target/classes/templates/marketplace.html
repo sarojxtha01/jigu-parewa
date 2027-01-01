@@ -1,0 +1,16 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marketplace · Jigu Parewa</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<div th:replace="~{fragments :: nav}"></div><main class="page">
+<p class="eyebrow">A PLACE TO DISCOVER</p><h1>Find your next <em>companion.</em></h1><p class="lead">Browse pigeons listed by fellow fanciers and share your own listing with the community.</p>
+<section class="panel" sec:authorize="isAuthenticated()"><h2>List a pigeon</h2>
+<form class="pigeon-form" method="post" th:action="@{/marketplace/add}">
+<label>Listing title<input name="title" required placeholder="e.g. Blue bar Homer"></label><label>Breed<input name="breed" placeholder="Breed"></label><label>Price (NPR)<input name="price" type="number" min="0" step="0.01" placeholder="Optional"></label>
+<label class="wide-field">Description<input name="description" placeholder="Age, colour, background and details"></label><label class="wide-field">Pigeon photo URL<input name="imageUrl" type="url" placeholder="Paste a public photo URL (optional)"></label>
+<button class="button" type="submit">Publish listing ↗</button></form><p class="success" th:if="${message}" th:text="${message}"></p>
+</section><div class="join-strip" sec:authorize="isAnonymous()"><span>Become a member to list your pigeons.</span><a class="button small" href="/register">Join Jigu Parewa ↗</a></div>
+<section class="listing-grid">
+<article class="listing-card" th:each="item : ${listings}">
+<img th:if="${item.imageUrl != null}" th:src="${item.imageUrl}" alt="Pigeon listing">
+<img th:if="${item.imageUrl == null}" src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=85" alt="Pigeon photograph">
+<div class="listing-copy"><span class="eyebrow">FROM THE COMMUNITY</span><h2 th:text="${item.title}">Pigeon listing</h2><p th:text="${item.breed != null ? item.breed : 'Breed not specified'}">Breed</p><p class="listing-description" th:text="${item.description}">Details</p><strong class="price" th:if="${item.price != null}" th:text="${'NPR ' + #numbers.formatDecimal(item.price,1,2)}">NPR 0</strong><div class="feed-top"><small th:text="${'Listed by ' + item.seller.fullName}">Seller</small><form sec:authorize="isAuthenticated()" th:if="${currentUser != null and currentUser.id == item.seller.id}" th:action="@{/marketplace/delete/{id}(id=${item.id})}" method="post"><button class="delete" type="submit">Remove</button></form></div></div>
+</article><p class="empty-state" th:if="${#lists.isEmpty(listings)}">No listings yet. Member listings will appear here.</p>
+</section></main><div th:replace="~{fragments :: footer}"></div></body></html>
